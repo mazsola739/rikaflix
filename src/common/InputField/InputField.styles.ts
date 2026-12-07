@@ -1,6 +1,6 @@
 import { css } from '@emotion/react'
 import styled from '@emotion/styled'
-import { white, charcoalGrey } from 'styles/variables'
+import { white, charcoalGrey, watermelon } from 'styles/variables'
 import { InputProps } from './InputField.types'
 
 const fieldOpacity = {
@@ -17,8 +17,8 @@ export const StyledInput = styled.input<InputProps>(
     border: none;
     border-radius: 4px;
     width: 100%;
-    height: 46px;
-    padding: 12px 14px;
+    height: 40px;
+    padding: 0 12px;
 
     background-color: ${charcoalGrey};
 
@@ -33,6 +33,10 @@ export const StyledInput = styled.input<InputProps>(
 
     &::-webkit-input-placeholder {
       text-transform: capitalize;
+    }
+
+    &:focus-visible {
+      outline: 1px solid ${watermelon};
     }
 
     &::-webkit-calendar-picker-indicator {

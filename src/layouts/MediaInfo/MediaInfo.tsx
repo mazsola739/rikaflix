@@ -40,7 +40,7 @@ export const MediaInfo = () => {
         <Navigation type="info" />
         <InfoWrapper>
           <InfoImage>
-            <Poster data={poster_path} title={title} />
+            <Poster data={poster_path} title={title} eager />
           </InfoImage>
           <InfoMovieContainer>
             <InfoTitleHolder>

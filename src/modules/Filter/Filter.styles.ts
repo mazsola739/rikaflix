@@ -1,4 +1,5 @@
 import styled from '@emotion/styled'
+import { GENRE_GAP } from './Filter.utils'
 import { darkJungleGreen, watermelon, davyGrey, white, phoneQuery, tabletQuery } from 'styles/variables'
 
 export const FilterContainer = styled.div`
@@ -53,13 +54,14 @@ export const FilterOptions = styled.div`
   display: flex;
   flex-direction: row;
   flex: 1 1 auto;
-  gap: 15px;
+  gap: ${GENRE_GAP}px;
 
   min-width: 0;
 `
 
-export const FilterItem = styled.p`
-  opacity: 0.8;
+/** A genre of the row: the selected one in full white. */
+export const FilterItem = styled('p', { shouldForwardProp: prop => prop !== 'isSelected' })<{ isSelected: boolean }>`
+  opacity: ${({ isSelected }) => (isSelected ? 1 : 0.75)};
 
   transition: opacity 0.2s;
 
@@ -71,7 +73,7 @@ export const FilterItem = styled.p`
 `
 
 export const FilterMore = styled.p`
-  opacity: 0.8;
+  opacity: 0.75;
 
   white-space: nowrap;
 
@@ -81,7 +83,7 @@ export const FilterMore = styled.p`
   cursor: default;
 
   &:hover {
-    opacity: 1.1;
+    opacity: 1;
   }
 `
 
@@ -108,16 +110,27 @@ export const FilterMoreOptions = styled.div`
   }
 `
 
-export const FilterMoreOption = styled.div`
+export const FilterMoreOption = styled.button`
   display: block;
   opacity: 0.8;
 
+  border: none;
+  width: 100%;
   padding: 10px;
 
+  background: none;
+
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
   cursor: pointer;
 
-  &:hover {
-    opacity: 1.1;
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    outline: none;
 
     background-color: ${watermelon};
   }

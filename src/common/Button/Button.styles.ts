@@ -3,6 +3,9 @@ import styled from '@emotion/styled'
 import { charcoalGrey, darkJungleGreen, davyGrey, phoneQuery, watermelon, white } from 'styles/variables'
 import { ButtonProps } from './Button.types'
 
+/** A shade darker than the page, for the buttons over the header posters. */
+const buttonDark = '#262626'
+
 const buttonColors = {
   active: {
     border: 'none',
@@ -20,12 +23,13 @@ const buttonColors = {
     hoverColor: `${watermelon}`,
     cursor: 'pointer'
   },
+  // Over the moving posters: a dark tile, so the red text stays readable (4.5:1 or more) whatever passes behind it.
   blurred: {
     border: 'none',
-    background: `${davyGrey + 'D8'}`,
+    background: `${buttonDark}`,
     color: `${watermelon}`,
-    hoverBackground: `${davyGrey + 'D8'}`,
-    hoverColor: `${watermelon}`,
+    hoverBackground: `${charcoalGrey}`,
+    hoverColor: `${white}`,
     cursor: 'pointer'
   },
   disabled: {
@@ -44,12 +48,13 @@ const buttonColors = {
     hoverColor: `${watermelon}`,
     cursor: 'pointer'
   },
+  // Dark text on the red: white on it would only reach 3.3:1, this one 4.7:1.
   full: {
     border: 'none',
     background: `${watermelon}`,
-    color: `${white}`,
+    color: `${darkJungleGreen}`,
     hoverBackground: `${watermelon}`,
-    hoverColor: `${white}`,
+    hoverColor: `${darkJungleGreen}`,
     cursor: 'pointer'
   }
 }

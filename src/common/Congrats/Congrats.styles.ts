@@ -8,8 +8,7 @@ export const CongratsWrapper = styled.div`
   align-items: center;
   justify-content: center;
 
-  width: 555px;
-  max-width: 100%;
+  padding-bottom: 8px;
 
   font-size: 16px;
   font-style: normal;
@@ -34,21 +33,23 @@ export const StyledCheck = styled(CHECK_ICON)`
 `
 
 export const CongratsText = styled.p`
-  margin: 24px 0 0;
+  margin: 20px 0 0;
 
-  font-size: 28px;
+  color: ${watermelon};
+  font-size: 22px;
   font-weight: 300;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
   text-align: center;
 
   ${phoneQuery} {
-    font-size: 20px;
+    font-size: 18px;
   }
 `
 export const CongratsMessage = styled.p`
   opacity: 0.9;
 
-  margin: 20px 0 24px;
+  margin: 12px 0 20px;
   padding: 0;
 
   font-weight: 400;

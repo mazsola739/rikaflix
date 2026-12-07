@@ -30,8 +30,12 @@ export const SelectHeader = styled.button<SelectHeaderProps>`
   border: none;
   border-radius: 5px;
   width: 100%;
-  height: 46px;
-  padding: 12px 14px;
+  height: 40px;
+  padding: 0 32px 0 12px;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 
   background-color: ${charcoalGrey};
 
@@ -47,7 +51,7 @@ export const SelectHeader = styled.button<SelectHeaderProps>`
   &:after {
     position: absolute;
     content: '';
-    top: 19px;
+    top: 16px;
     right: 12px;
     width: 0;
     height: 0;
@@ -63,21 +67,26 @@ export const SelectDropDown = styled.ul`
   z-index: 10;
   top: 100%;
 
+  /* Three columns, so the list stays short enough to fit in the window under the field. */
   display: grid;
-  grid-template-columns: 49% 49%;
-  grid-column-gap: 2%;
-
-  ${phoneQuery} {
-    grid-template-columns: 100%;
-  }
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 4px;
 
   list-style: none;
 
+  box-shadow: 0 8px 20px #000000aa;
+  border: 1px solid ${charcoalGrey};
   border-radius: 4px;
 
-  margin: 0;
-  width: 100%;
-  padding: 10px;
+  margin: 4px 0 0;
+  width: max(100%, 440px);
+  padding: 6px;
 
   background-color: ${darkJungleGreen};
+
+  ${phoneQuery} {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    width: 100%;
+  }
 `

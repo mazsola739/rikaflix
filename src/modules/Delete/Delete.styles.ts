@@ -1,14 +1,10 @@
 import styled from '@emotion/styled'
-import { phoneQuery } from 'styles/variables'
 
 export const DeleteContainer = styled.div`
   display: flex;
   flex-direction: column;
 
-  width: 685px;
-  max-width: 100%;
-
-  font-size: 16px;
+  font-size: 15px;
 `
 
 export const DeleteTextContainer = styled.div`
@@ -17,27 +13,13 @@ export const DeleteTextContainer = styled.div`
 
 export const DeleteQuestion = styled.p`
   opacity: 0.8;
+
+  margin: 0 0 8px;
 `
 
 export const DeleteTitle = styled.p`
-  font-size: 18px;
-`
+  margin: 0;
 
-export const DeleteButtons = styled.div`
-  display: flex;
-  justify-content: right;
-  gap: 20px;
-
-  padding: 60px 0;
-
-  ${phoneQuery} {
-    gap: 12px;
-
-    padding: 32px 0 0;
-
-    & button {
-      flex: 1;
-      min-width: 0;
-    }
-  }
+  font-size: 17px;
+  font-weight: 600;
 `

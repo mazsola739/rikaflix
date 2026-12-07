@@ -1,9 +1,9 @@
-import { Button } from 'common'
+import { Button, ModalActions } from 'common'
 import { Constants, ButtonText } from 'constant'
 import { useShowContext } from 'helper'
 import { useDeleteShowMutation } from 'store'
 import { Show } from 'types'
-import { DeleteContainer, DeleteTextContainer, DeleteQuestion, DeleteTitle, DeleteButtons } from './Delete.styles'
+import { DeleteContainer, DeleteTextContainer, DeleteQuestion, DeleteTitle } from './Delete.styles'
 import { DeleteProps, ManageRequestProps } from './Delete.types'
 
 export const Delete = ({ id, title, year, toggle }: DeleteProps) => {
@@ -26,12 +26,12 @@ export const Delete = ({ id, title, year, toggle }: DeleteProps) => {
         <DeleteQuestion>{Constants.DELETE_MESSAGE}</DeleteQuestion>
         <DeleteTitle>{`${title} (${year})`}</DeleteTitle>
       </DeleteTextContainer>
-      <DeleteButtons>
-        <Button type="reset" onClick={() => toggle()} color="empty">
+      <ModalActions>
+        <Button type="button" onClick={() => toggle()} color="empty">
           {ButtonText.CANCEL}
         </Button>
         <Button
-          type="submit"
+          type="button"
           onClick={() =>
             handleRequest<Pick<Show, 'id'>>({
               request: removeMovie,
@@ -41,7 +41,7 @@ export const Delete = ({ id, title, year, toggle }: DeleteProps) => {
         >
           {ButtonText.CONFIRM}
         </Button>
-      </DeleteButtons>
+      </ModalActions>
     </DeleteContainer>
   )
 }

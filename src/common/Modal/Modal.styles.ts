@@ -1,7 +1,8 @@
 import { X_MARK_ICON } from 'assets'
+import { css, keyframes } from '@emotion/react'
 import styled from '@emotion/styled'
-import { keyframes } from '@emotion/react'
-import { charcoalGrey, darkJungleGreen, phoneQuery, tabletQuery, watermelon, white } from 'styles/variables'
+import { charcoalGrey, darkJungleGreen, phoneQuery, watermelon, white } from 'styles/variables'
+import { ModalSize } from './Modal.types'
 
 const fadeIn = keyframes`
   from { opacity: 0; }
@@ -13,107 +14,110 @@ const riseIn = keyframes`
   to { opacity: 1; transform: none; }
 `
 
-export const ModalBackground = styled.div`
-  animation: ${fadeIn} 0.2s ease-out;
+const widths: Record<ModalSize, string> = {
+  narrow: '460px',
+  medium: '560px',
+  wide: '900px'
+}
 
-  position: fixed;
-  z-index: 99;
-  top: 0;
-  left: 0;
+/** The dark card of every window, over the dimmed page. */
+export const ModalWindow = styled('dialog', { shouldForwardProp: prop => prop !== 'size' })<{ size: ModalSize }>(
+  ({ size }) => css`
+    box-shadow:
+      0 10px 40px #000000aa,
+      0 2px 10px #00000040;
+    border: 1px solid ${charcoalGrey};
+    border-radius: 4px;
+    margin: auto;
+    /* Never wider or taller than the screen, leaving a 16px margin. */
+    width: min(${widths[size]}, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    padding: 0;
 
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    background-color: ${darkJungleGreen};
 
-  width: 100%;
-  height: 100%;
+    color: ${white};
+    font-family: Montserrat;
+    text-align: left;
+    text-wrap: wrap;
 
-  background-color: ${charcoalGrey + 'A6'};
-`
+    overflow-y: auto;
 
-export const ModalContainer = styled.div`
-  position: relative;
-  z-index: 100;
+    &[open] {
+      animation: ${riseIn} 0.25s ease-out;
+    }
 
-  display: inline-block;
-  opacity: 1;
+    &::backdrop {
+      background-color: ${charcoalGrey + 'A6'};
 
-  overflow-y: auto;
+      animation: ${fadeIn} 0.2s ease-out;
+    }
 
-  box-shadow:
-    0 0 2px #0000001a,
-    0 2px 10px #00000012,
-    0 10px 20px #0000000d,
-    0 10px 50px #0000000d;
-  border-radius: 4px;
-  min-width: 200px;
-  min-height: 200px;
-  /* Never wider or taller than the screen, leaving a 16px margin. */
-  max-width: min(980px, calc(100vw - 32px));
-  max-height: min(700px, calc(100vh - 32px));
-  max-height: min(700px, calc(100dvh - 32px));
+    @media (prefers-reduced-motion: reduce) {
+      &[open],
+      &::backdrop {
+        animation: none;
+      }
+    }
 
-  background-color: ${darkJungleGreen};
+    &::-webkit-scrollbar {
+      width: 10px;
+    }
+    &::-webkit-scrollbar-track {
+      background: ${darkJungleGreen};
+    }
+    &::-webkit-scrollbar-thumb {
+      border: none;
+      border-radius: 20px;
 
-  animation: ${riseIn} 0.25s ease-out;
+      background-color: ${watermelon};
+    }
+  `
+)
 
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-
-  &::-webkit-scrollbar {
-    width: 10px;
-  }
-  &::-webkit-scrollbar-track {
-    background: ${darkJungleGreen};
-  }
-  &::-webkit-scrollbar-thumb {
-    border: none;
-    border-radius: 20px;
-
-    background-color: ${watermelon};
-  }
-`
-
+/** The title (and the line under it) on the left, the ✕ on the right. */
 export const ModalInfoBar = styled.div`
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
 
-  padding: 30px 30px 30px 60px;
-
-  ${tabletQuery} {
-    padding: 24px 24px 24px 40px;
-  }
+  padding: 22px 22px 0 28px;
 
   ${phoneQuery} {
-    padding: 16px 16px 16px 24px;
+    padding: 16px 14px 0 18px;
   }
-`
-
-export const ModalTitleHolder = styled.div`
-  display: flex;
 `
 
 export const ModalTitle = styled.h2`
   margin: 0;
-  padding: 24px 0 0 0;
 
-  font-size: 28px;
+  color: ${watermelon};
+  font-size: 22px;
   font-weight: 300;
+  line-height: 1.25;
   text-transform: uppercase;
   letter-spacing: 0.5px;
 
   ${phoneQuery} {
-    padding-top: 12px;
-
-    font-size: 20px;
+    font-size: 18px;
   }
+`
+
+export const ModalLead = styled.p`
+  opacity: 0.7;
+
+  margin: 6px 0 0;
+
+  font-size: 13px;
+  line-height: 1.4;
 `
 
 /** The close cross: a real button, so it works with the keyboard too. */
 export const ModalIcon = styled.button`
-  align-self: flex-start;
+  flex-shrink: 0;
 
   border: none;
   border-radius: 4px;
@@ -122,8 +126,16 @@ export const ModalIcon = styled.button`
 
   background: transparent;
 
+  color: ${white};
   line-height: 0;
   cursor: pointer;
+  opacity: 0.8;
+
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 1;
+  }
 
   &:focus-visible {
     outline: 2px solid ${watermelon};
@@ -132,34 +144,31 @@ export const ModalIcon = styled.button`
 
 export const StyledClose = styled(X_MARK_ICON)`
   font-size: 22px;
-  color: ${white};
-
-  opacity: 0.8;
-  transition: opacity 0.2s;
-
-  &:hover {
-    opacity: 1;
-  }
 `
 
 export const ContextWrapper = styled.div`
-  display: flex;
-  justify-content: center;
-  align-content: center;
-
-  margin: 0;
-  padding: 0 60px 60px 60px;
-
-  /* The content (form, question) is never wider than the dialog. */
-  & > * {
-    max-width: 100%;
-  }
-
-  ${tabletQuery} {
-    padding: 0 40px 40px;
-  }
+  padding: 16px 28px 24px;
 
   ${phoneQuery} {
-    padding: 0 24px 24px;
+    padding: 12px 18px 18px;
+  }
+`
+
+/** The buttons at the bottom of a window, on the right; full width on a phone. */
+export const ModalActions = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 20px;
+
+  ${phoneQuery} {
+    margin-top: 16px;
+
+    & button {
+      flex: 1;
+      min-width: 0;
+    }
   }
 `

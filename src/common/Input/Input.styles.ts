@@ -17,6 +17,20 @@ export const StyledInput = styled.input`
   font-style: normal;
   color: ${white};
 
+  /* The field's own × (it empties the search): a red cross instead of the browser's grey one. */
+  &::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+
+    width: 14px;
+    height: 14px;
+    margin: 0 14px 0 8px;
+
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 1l12 12M13 1L1 13' stroke='%23F65261' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
+
+    cursor: pointer;
+  }
+
   &:focus-visible {
     outline: 1px solid ${watermelon};
   }
@@ -27,5 +41,10 @@ export const StyledInput = styled.input`
 
     /* 16px: smaller text would make iPhones zoom in when the field gets the focus. */
     font-size: 16px;
+
+    /* The hint is a little smaller, so it fits next to the button. */
+    &::placeholder {
+      font-size: 13px;
+    }
   }
 `

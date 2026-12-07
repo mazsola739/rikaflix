@@ -50,3 +50,25 @@ export const createGenreMeasurer = (element: HTMLElement) => {
 
   return (text: string) => Math.ceil(context.measureText(text.toUpperCase()).width + letterSpacing * text.length)
 }
+
+/**
+ * Splits the genres into the ones shown in the row and the ones under "...more". The selected genre is always in
+ * the row, so the red line can mark it: when it would be under "...more", it takes the last place that fits
+ * (the genre that was there moves under "...more" instead).
+ */
+export const arrangeGenres = (genres: string[], selected: string, measure: (genre: string) => number, available: number, moreWidth: number, max: number) => {
+  const split = (ordered: string[], count: number) => ({ shown: ordered.slice(0, count), hidden: ordered.slice(count) })
+  const fitting = (ordered: string[]) => countFittingGenres(ordered.map(measure), available, moreWidth, max)
+
+  const count = fitting(genres)
+  if (!genres.includes(selected) || genres.indexOf(selected) < count) return split(genres, count)
+
+  const others = genres.filter(genre => genre !== selected)
+  // A longer name may push the one before it out too: try the places from the last one that fits backwards.
+  for (let slot = count - 1; slot >= 0; slot--) {
+    const ordered = [...others.slice(0, slot), selected, ...others.slice(slot)]
+    const shownCount = fitting(ordered)
+    if (slot < shownCount) return split(ordered, shownCount)
+  }
+  return split([selected, ...others], 1)
+}

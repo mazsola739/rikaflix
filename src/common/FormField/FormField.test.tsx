@@ -19,10 +19,9 @@ describe('FormField ', () => {
   })
 
   it('renders without crashing', async () => {
-    const labelElement = await screen.findByRole('heading', {
-      name: /username/i
-    })
+    // The label names its field.
+    const fieldElement = await screen.findByLabelText(/username/i)
 
-    expect(labelElement).toBeInTheDocument()
+    expect(fieldElement).toBeInTheDocument()
   })
 })

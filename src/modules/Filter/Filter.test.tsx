@@ -12,3 +12,15 @@ describe('Filter ', () => {
     expect(filterElement).toBeInTheDocument()
   })
 })
+
+describe('Filter genres', () => {
+  it('marks the genre that is picked, and no longer "All"', async () => {
+    const { default: userEvent } = await import('@testing-library/user-event')
+    render(<Filter />)
+
+    await userEvent.click(await screen.findByText('Drama'))
+
+    expect(screen.getByRole('radio', { name: 'Drama' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'All' })).not.toBeChecked()
+  })
+})

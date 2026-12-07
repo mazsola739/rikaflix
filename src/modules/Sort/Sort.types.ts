@@ -5,6 +5,8 @@ export type SortType = 'numeric' | 'alphabetical'
 export interface SortMenuItem {
   label: SortLabel
   type: SortType
+  /** The direction a field starts in when it is picked. */
+  defaultOrder: SortOrder
 }
 
 export type SortBy = `${SortLabel} ${SortOrder}`
@@ -12,8 +14,6 @@ export type SortBy = `${SortLabel} ${SortOrder}`
 export interface SortProps {
   changeMovieSorting: (props: SortBy) => void
 }
-
-export type ItemClickHandler = (params: { label: SortLabel; sortOrder: SortOrder }) => void
 
 export interface SortOrderIconProps {
   sortOrder: 'asc' | 'desc'

@@ -68,7 +68,7 @@ The app opens on <http://localhost:2222>.
 | `yarn test`       | Unit and component tests (Vitest + Testing Library)                                |
 | `yarn test:watch` | Tests in watch mode                                                                |
 | `yarn images`     | Downloads remote poster/backdrop URLs into the repo (see [Images](#images))        |
-| `yarn thumbs`     | Makes the small poster copies for the header rows (needs ffmpeg, see [Images](#images)) |
+| `yarn thumbs`     | Turns the downloaded JPG posters and backdrops into WebP, in the sizes the site shows them (needs ffmpeg, see [Images](#images)) |
 
 ## Publishing on GitHub Pages
 
@@ -169,14 +169,27 @@ expect(await screen.findByRole('banner')).toBeInTheDocument()
 
 ## Images
 
-All 614 posters and 64 backdrops live in `public/images/` (~69 MB) and are referenced in the data as
-`images/posters/<file>.jpg` / `images/backdrops/<file>.jpg`. The app resolves these against its base URL,
-so they work both locally and under `/rikaflix/` on GitHub Pages.
+All 614 posters and 64 backdrops live in `public/images/` as WebP (~59 MB in all, was ~77 MB of JPGs) and are
+referenced in the data as `images/posters/<file>.webp` / `images/backdrops/<file>.webp`. The app resolves these against
+its base URL, so they work both locally and under `/rikaflix/` on GitHub Pages. Every poster comes in the sizes it is
+shown at:
+
+| Folder                         | Width   | Used for                                                    | Average |
+| ------------------------------ | ------- | ----------------------------------------------------------- | ------- |
+| `public/images/posters-342/`   | 342 px  | the cards (`srcset`, ordinary screens)                      | ~26 KB  |
+| `public/images/posters/`       | 500 px  | the detail page, cards on 2x screens                        | ~53 KB  |
+| `public/images/posters-small/` | 185 px  | the blurred header rows                                     | ~8 KB   |
+| `public/images/backdrops/`     | 1280 px | the detail page background                                  | ~86 KB  |
+
+The card posters load lazily (`loading="lazy"`, `decoding="async"`, with their width and height), the header rows
+right away. Old `.jpg` paths (e.g. in a visitor's saved edits) are served as their WebP copy; poster URLs from the
+internet, e.g. typed into the add form, are used as they are.
 
 If you add a show to `src/data/shows.json` with a poster URL from the internet, run `yarn images`: it downloads every
-remote image in the data (TMDB images at 500 px / 1280 px width) and rewrites the data to the local copies.
-Then run `yarn thumbs`: the scrolling header rows use 185 px copies from `public/images/posters-small/`
-(~6 KB instead of ~100 KB each, they are blurred anyway).
+remote image in the data (TMDB images at 500 px / 1280 px width, as JPG) and rewrites the data to the local copies.
+Then run `yarn thumbs` (needs ffmpeg with libwebp): it turns every JPG in `public/images/posters/` and
+`public/images/backdrops/` into the WebP sizes above (quality 78, 70 for the blurred 185 px copies, 75 for backdrops),
+deletes the JPG and points the data at the `.webp` file. Copies that already exist are skipped.
 
 Other assets:
 

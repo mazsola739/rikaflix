@@ -1,27 +1,48 @@
 import styled from '@emotion/styled'
-import { watermelon } from 'styles/variables'
+import { phoneQuery, watermelon } from 'styles/variables'
 
+/** A label, its field, and room under it for the error, so nothing jumps when one shows up. */
 export const FormFieldContainer = styled.div`
-  min-height: 112px;
-  padding: 10px 0;
+  position: relative;
+
+  padding-bottom: 18px;
+
+  ${phoneQuery} {
+    padding-bottom: 16px;
+  }
 `
 
-export const FormFieldLabelName = styled.h5`
-  margin: 0 0 10px;
+export const FormFieldLabelName = styled.span`
+  display: block;
 
-  font-size: 13px;
+  margin: 0 0 6px;
+
+  font-size: 12px;
   font-weight: 600;
   font-style: normal;
   text-transform: uppercase;
   letter-spacing: 0.6px;
   color: ${watermelon};
+
+  ${phoneQuery} {
+    margin-bottom: 4px;
+
+    font-size: 11px;
+  }
 `
 
 export const FormFieldError = styled.div`
-  display: inline-block;
+  position: absolute;
+  bottom: 2px;
+  left: 0;
 
-  margin-top: 8px;
+  overflow: hidden;
 
-  font-size: 13px;
+  max-width: 100%;
+
+  font-size: 11px;
+  line-height: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: ${watermelon};
 `

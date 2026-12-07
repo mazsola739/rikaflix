@@ -5,25 +5,26 @@ import { SortOrderIconProps } from './Sort.types'
 import { watermelon, darkJungleGreen, white } from 'styles/variables'
 
 const MenuAnimation = keyframes`
-  0% {
-    bottom: 22px;
-
+  from {
     opacity: 0;
+    transform: translateY(-6px);
   }
-  100% {
-    top: 22px;
-
-    opacity: 0.9;
+  to {
+    opacity: 1;
+    transform: none;
   }
 `
 
+/** "Sort by", the field and the direction button, centred on one line. */
 export const SortContainer = styled.div`
   display: inline-flex;
   flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
 `
 
 export const SortBy = styled.p`
-  opacity: 0.5;
+  opacity: 0.6;
   white-space: nowrap;
 
   margin: 0;
@@ -39,93 +40,139 @@ export const SortDropDown = styled.div`
   color: ${white};
 `
 
-export const SortingOptions = styled.div`
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  opacity: 0.9;
+/** Buttons that look like the text around them. */
+const plainButton = `
+  border: none;
+  border-radius: 2px;
+  padding: 0;
 
-  width: 160px;
-  padding: 0px 10px;
+  background: none;
 
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
   cursor: pointer;
 
-  text-transform: uppercase;
-
-  &:hover {
-    opacity: 1.1;
+  &:focus-visible {
+    outline: 2px solid ${watermelon};
+    outline-offset: 3px;
   }
 `
 
-export const StyledDown = styled(DOWN_ICON)`
-  color: ${watermelon};
-`
+/** The chosen field, with a small triangle: opens the menu. */
+export const SortField = styled.button`
+  ${plainButton}
 
-export const StyledUp = styled(UP_ICON)`
-  color: ${watermelon};
-`
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 
-export const SortList = styled.div`
-  position: absolute;
-  top: 22px;
-  left: 49%;
-  z-index: 10;
+  white-space: nowrap;
+  text-transform: uppercase;
 
   opacity: 0.9;
-  transform: translateX(-50%);
 
-  animation: ${MenuAnimation} 0.4s;
-
-  box-shadow: 0px 5px 7px -1px #000000aa;
-  border: 0;
-  border-bottom-right-radius: 4px;
-  border-bottom-left-radius: 4px;
-  min-width: 160px;
-  padding: 8px 0 4px 0;
-
-  background-color: ${darkJungleGreen};
-
-  font-weight: 300;
+  &:hover {
+    opacity: 1;
+  }
 `
 
-export const SortListWrapper = styled.ul`
+const triangle = `
+  flex-shrink: 0;
+
+  width: 12px;
+  height: 12px;
+
+  color: ${watermelon};
+`
+
+export const StyledDown = styled(DOWN_ICON)(triangle)
+
+export const StyledUp = styled(UP_ICON)(triangle)
+
+/** Turns the direction around: the icon shows which way the list is sorted. */
+export const SortDirection = styled.button`
+  ${plainButton}
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* No taller than the text, so "Sort by" stays on the line of the genres. */
+  border-radius: 4px;
+  width: 24px;
+  height: 20px;
+
+  color: ${watermelon};
+
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: ${white + '14'};
+  }
+`
+
+export const SortList = styled.ul`
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -14px;
+  z-index: 10;
+
   display: flex;
   flex-direction: column;
 
   list-style: none;
 
+  animation: ${MenuAnimation} 0.2s ease-out;
+
+  box-shadow: 0px 5px 7px -1px #000000aa;
+  border-radius: 4px;
   margin: 0;
-  padding: 0;
+  min-width: 160px;
+  padding: 6px 0;
+
+  background-color: ${darkJungleGreen};
 `
 
 export const SortListItem = styled.li`
   display: flex;
-  justify-content: space-between;
+`
 
-  padding: 8px 10px;
+export const SortListOption = styled('button', { shouldForwardProp: prop => prop !== 'isSelected' })<{ isSelected: boolean }>`
+  ${plainButton}
 
-  cursor: pointer;
+  border-radius: 0;
+  width: 100%;
+  padding: 8px 14px;
 
-  &:hover {
-    opacity: 1;
+  font-weight: ${({ isSelected }) => (isSelected ? 600 : 400)};
+  color: ${({ isSelected }) => (isSelected ? watermelon : white)};
+  text-align: left;
+  text-transform: uppercase;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
 
     background-color: ${watermelon};
 
-    font-weight: 600;
+    color: ${white};
   }
 `
 
 const iconMap = (className?: string) => ({
   numeric: {
-    asc: <NUM_ASC_ICON className={className} />,
-    desc: <NUM_DESC_ICON className={className} />
+    asc: <NUM_ASC_ICON className={className} aria-hidden />,
+    desc: <NUM_DESC_ICON className={className} aria-hidden />
   },
   alphabetical: {
-    asc: <ALPHA_ASC_ICON className={className} />,
-    desc: <ALPHA_DESC_ICON className={className} />
+    asc: <ALPHA_ASC_ICON className={className} aria-hidden />,
+    desc: <ALPHA_DESC_ICON className={className} aria-hidden />
   }
 })
 
 export const StyledSortOrderIcon = styled(({ type, sortOrder, className }: SortOrderIconProps) => iconMap(className)[type][sortOrder])`
-  font-size: 16px;
+  width: 16px;
+  height: 16px;
 `

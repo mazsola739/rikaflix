@@ -41,10 +41,13 @@ export const HeaderSearchContainer = styled.div`
 export const Heading = styled.h2`
   margin: 36px 0 28px;
 
-  opacity: 0.9;
-
   font-size: 30px;
-  font-weight: 300;
+  font-weight: 400;
+  /* A dark halo keeps the red readable over the posters, even over the red logo tiles. */
+  text-shadow:
+    0 0 2px ${darkJungleGreen},
+    0 1px 4px ${darkJungleGreen},
+    0 0 16px ${darkJungleGreen + 'E6'};
   text-transform: uppercase;
   letter-spacing: 0.5px;
 

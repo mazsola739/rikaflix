@@ -1,5 +1,8 @@
 import styled from '@emotion/styled'
-import { charcoalGrey, phoneQuery, watermelon, white } from 'styles/variables'
+import { charcoalGrey, phoneQuery, white } from 'styles/variables'
+
+/** The site's red, lightened so the small text reads on the grey bar (5:1; the plain red would only reach 3:1). */
+const footerInk = '#FF9AA2'
 
 /** Three small centred lines under the logo, quiet fine print in the site's red. */
 export const FooterElement = styled.footer`
@@ -39,12 +42,12 @@ export const FooterElement = styled.footer`
 export const FooterLine = styled.p`
   margin: 0;
 
-  color: ${watermelon + 'CC'};
+  color: ${footerInk};
 `
 
 /** Portfolio · GitHub · Contact me */
 export const FooterLinks = styled.div`
-  color: ${watermelon + 'CC'};
+  color: ${footerInk};
 `
 
 export const FooterLink = styled.a`

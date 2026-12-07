@@ -9,11 +9,12 @@ describe('Row ', () => {
     expect(await screen.findAllByRole('img', { name: 'Rikaflix' })).toHaveLength(5)
   })
 
-  it('uses the small copies of local posters', async () => {
-    const { container } = render(<Row posters={[['images/posters/a.jpg']]} />)
+  it('uses the small WebP copies of local posters (also for an old .jpg path)', async () => {
+    const { container } = render(<Row posters={[['images/posters/a.webp', 'images/posters/b.jpg']]} />)
 
     await screen.findAllByRole('img', { name: 'Rikaflix' })
-    expect(container.querySelector('img[src$="images/posters-small/a.jpg"]')).toBeInTheDocument()
+    expect(container.querySelector('img[src$="images/posters-small/a.webp"]')).toBeInTheDocument()
+    expect(container.querySelector('img[src$="images/posters-small/b.webp"]')).toBeInTheDocument()
   })
 })
 

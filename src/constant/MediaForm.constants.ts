@@ -1,5 +1,6 @@
 export const Labels = {
   BACKGROUND_URL: 'backdrop url',
+  BACKGROUNDURL: 'backgroundUrl',
   GENRE: 'genre',
   IMAGE_URL: 'poster url',
   IMAGEURL: 'posterUrl',

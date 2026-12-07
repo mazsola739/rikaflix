@@ -1,12 +1,14 @@
 import styled from '@emotion/styled'
-import { charcoalGrey, white } from 'styles/variables'
+import { charcoalGrey, watermelon, white } from 'styles/variables'
 
 export const StyledTextArea = styled.textarea`
   border: none;
   border-radius: 4px;
   width: 100%;
-  height: 160px;
-  padding: 12px 14px;
+  height: 72px;
+  min-height: 56px;
+  max-height: 40vh;
+  padding: 9px 12px;
 
   background-color: ${charcoalGrey};
 
@@ -16,4 +18,8 @@ export const StyledTextArea = styled.textarea`
   font-family: Montserrat;
   font-style: normal;
   color: ${white};
+
+  &:focus-visible {
+    outline: 1px solid ${watermelon};
+  }
 `

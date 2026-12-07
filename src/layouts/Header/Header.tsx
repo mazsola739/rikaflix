@@ -31,7 +31,7 @@ export const Header = () => {
           <Heading>{Constants.SEARCH_LABEL}</Heading>
           <Search />
         </HeaderSearchContainer>
-        <Modal isShown={activeModal === 'add'} hide={closeModal} title={ModalText.ADD_MEDIA}>
+        <Modal isShown={activeModal === 'add'} hide={closeModal} title={ModalText.ADD_MEDIA} size="wide" closeOnBackdrop={false}>
           <Add closeModal={closeModal} onAdded={showCongrats} />
         </Modal>
         <Modal isShown={activeModal === 'congrats'} hide={closeModal} title="">

@@ -2,29 +2,28 @@ import styled from '@emotion/styled'
 import { charcoalGrey, white, watermelon } from 'styles/variables'
 
 export const CheckboxWrapper = styled.li`
-  display: table-cell;
-
   border-radius: 4px;
-  width: auto;
-  height: 45px;
 
   &:hover {
-    background-color: ${charcoalGrey + '4D'};
+    background-color: ${charcoalGrey + '80'};
   }
 `
 
+/** A compact row: the box, then the genre, vertically centred. */
 export const CheckboxLabel = styled.label`
-  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 
-  display: block;
-  opacity: 0.8;
+  opacity: 0.85;
 
-  margin-top: 10px;
+  height: 30px;
+  padding: 0 6px;
+
+  cursor: pointer;
 
   &:hover {
     opacity: 1;
-
-    cursor: pointer;
   }
 `
 
@@ -35,21 +34,22 @@ export const HiddenCheckbox = styled.input`
 
   width: 0;
   height: 0;
-
-  cursor: pointer;
 `
 
-export const StyledCheckbox = styled.p`
-  position: absolute;
-  top: -12px;
+export const StyledCheckbox = styled.span`
+  position: relative;
+  flex-shrink: 0;
 
-  margin-left: 5px;
   border-radius: 1.5px;
-  width: 16px;
-  height: 16px;
+  width: 14px;
+  height: 14px;
 
   background-color: ${white};
 
+  ${HiddenCheckbox}:focus-visible + & {
+    outline: 2px solid ${watermelon};
+    outline-offset: 2px;
+  }
   ${HiddenCheckbox}:checked + & {
     background-color: ${watermelon};
   }
@@ -57,23 +57,22 @@ export const StyledCheckbox = styled.p`
     content: '';
     position: absolute;
     top: 1px;
-    left: 5px;
+    left: 4px;
 
     display: block;
     transform: rotate(45deg);
 
     border: solid white;
-    border-width: 0 2.5px 2.5px 0;
+    border-width: 0 2px 2px 0;
     width: 4px;
-    height: 10px;
-
-    background-color: ${watermelon};
+    height: 9px;
   }
 `
 
-export const StyledLabelName = styled.p`
-  margin: 0;
-  margin-left: 30px;
+export const StyledLabelName = styled.span`
+  overflow: hidden;
 
-  font-size: 15px;
+  font-size: 14px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 `

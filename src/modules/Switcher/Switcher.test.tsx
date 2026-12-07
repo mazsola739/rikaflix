@@ -1,15 +1,21 @@
 import userEvent from '@testing-library/user-event'
-import { render, waitFor, screen } from 'test-utils'
+import { useState } from 'react'
+import { render, screen } from 'test-utils'
 import { Switcher } from '.'
 
-it('Switcher test', async () => {
-  render(<Switcher options={['Everyone', 'Anyone']} name="any" defaultSelectedItem="Anyone" renderItem={option => <div data-testid={`options`}>{option}</div>} />)
+const Options = () => {
+  const [selected, setSelected] = useState('Anyone')
+  return <Switcher options={['Everyone', 'Anyone']} name="any" selected={selected} onSelect={setSelected} renderItem={option => <span>{option}</span>} />
+}
 
-  const options = await waitFor(() => screen.getAllByTestId('options'))
-  const everyone = options[0]
+it('selects the option that is clicked', async () => {
+  render(<Options />)
 
-  await userEvent.click(everyone)
+  const everyone = await screen.findByRole('radio', { name: 'Everyone' })
+  expect(screen.getByRole('radio', { name: 'Anyone' })).toBeChecked()
 
-  expect(everyone.nextElementSibling as HTMLInputElement).toBeChecked()
-  expect(options.length).toBe(2)
+  await userEvent.click(screen.getByText('Everyone'))
+
+  expect(everyone).toBeChecked()
+  expect(screen.getAllByRole('radio')).toHaveLength(2)
 })

@@ -1,5 +1,5 @@
 import styled from '@emotion/styled'
-import { white, charcoalGrey } from 'styles/variables'
+import { white, charcoalGrey, watermelon } from 'styles/variables'
 import { ColorProps } from './SingleSelectField.types'
 
 const fieldOpacity = {
@@ -13,8 +13,8 @@ const fieldOpacity = {
 
 export const StyledSelect = styled.select<ColorProps>`
   width: 100%;
-  height: 46px;
-  padding: 12px 14px;
+  height: 40px;
+  padding: 0 8px;
 
   background-color: ${charcoalGrey};
 
@@ -26,6 +26,10 @@ export const StyledSelect = styled.select<ColorProps>`
   font-family: Montserrat;
 
   color: ${({ color }) => fieldOpacity[color].color};
+
+  &:focus-visible {
+    outline: 1px solid ${watermelon};
+  }
 `
 
 export const StyledOption = styled.option<ColorProps>`

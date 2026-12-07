@@ -1,21 +1,6 @@
-import { Button } from 'common'
-import { FormEvent, useEffect, useRef, useState } from 'react'
-import {
-  ContactActions,
-  ContactClose,
-  ContactField,
-  ContactForm,
-  ContactInput,
-  ContactLead,
-  ContactMessage,
-  ContactNote,
-  ContactOpen,
-  ContactStatus,
-  ContactTitle,
-  ContactTop,
-  ContactWindow,
-  StyledContactClose
-} from './ContactDialog.styles'
+import { Button, Modal, ModalActions } from 'common'
+import { FormEvent, useState } from 'react'
+import { ContactField, ContactForm, ContactInput, ContactMessage, ContactNote, ContactOpen, ContactStatus } from './ContactDialog.styles'
 
 // Web3Forms (https://web3forms.com) sends the message to me by e-mail. The key is public: it can
 // only send messages to my own inbox. The same form is on my other project pages.
@@ -31,25 +16,10 @@ const STATUS_TEXT: Record<Status, string> = {
   failed: "Sorry, the message couldn't be sent. Please try again a bit later."
 }
 
-/** The "Contact me" link of the footer and its window with a short message form. */
+/** The "Contact me" link of the footer and its window with a short message form, in the site's own window. */
 export const ContactDialog = () => {
-  const dialogRef = useRef<HTMLDialogElement>(null)
   const [isOpen, setIsOpen] = useState(false)
   const [status, setStatus] = useState<Status>('idle')
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (isOpen && !dialog.open) {
-      // jsdom (the tests) has no showModal: the dialog is then simply open.
-      if (typeof dialog.showModal === 'function') dialog.showModal()
-      else dialog.setAttribute('open', '')
-    }
-    if (!isOpen && dialog.open) {
-      if (typeof dialog.close === 'function') dialog.close()
-      else dialog.removeAttribute('open')
-    }
-  }, [isOpen])
 
   const send = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -88,22 +58,7 @@ export const ContactDialog = () => {
         Contact me
       </ContactOpen>
 
-      <ContactWindow
-        ref={dialogRef}
-        aria-labelledby="contact-title"
-        onClose={() => setIsOpen(false)}
-        // A click on the backdrop lands on the dialog itself, not on its content.
-        onClick={event => event.target === event.currentTarget && setIsOpen(false)}
-      >
-        <ContactTop>
-          <div>
-            <ContactTitle id="contact-title">Drop me a line</ContactTitle>
-            <ContactLead>A question, an idea or just a hello – my inbox isn't picky.</ContactLead>
-          </div>
-          <ContactClose type="button" aria-label="Close" title="Close" onClick={() => setIsOpen(false)}>
-            <StyledContactClose />
-          </ContactClose>
-        </ContactTop>
+      <Modal isShown={isOpen} hide={() => setIsOpen(false)} title="Drop me a line" lead="A question, an idea or just a hello – my inbox isn't picky." size="narrow">
         <ContactForm onSubmit={send}>
           <ContactField>
             Name
@@ -120,15 +75,15 @@ export const ContactDialog = () => {
           {/* People don't see it, spam bots tick it. */}
           <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden />
           {/* The Send button sits on the right, its status message to the left of it. */}
-          <ContactActions>
+          <ModalActions>
             <ContactStatus role="status">{STATUS_TEXT[status]}</ContactStatus>
-            <Button type="submit" size="normal" disabled={status === 'sending'}>
+            <Button type="submit" disabled={status === 'sending'}>
               {status === 'sending' ? 'Sending…' : 'Send message'}
             </Button>
-          </ContactActions>
+          </ModalActions>
           <ContactNote>Your message reaches me through Web3Forms. I only use your name and e-mail address to reply.</ContactNote>
         </ContactForm>
-      </ContactWindow>
+      </Modal>
     </>
   )
 }

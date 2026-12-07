@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 /**
- * Makes the small poster copies used by the scrolling header rows:
- * public/images/posters/<file>.jpg  ->  public/images/posters-small/<file>.jpg (185 px wide, ~6 KB each).
+ * Turns the downloaded JPG posters and backdrops into the WebP copies the site serves, sized for where they show:
+ *
+ *   public/images/posters/<name>.jpg    ->  public/images/posters/<name>.webp        500 px wide (detail page, 2x cards)
+ *                                       ->  public/images/posters-342/<name>.webp    342 px wide (cards)
+ *                                       ->  public/images/posters-small/<name>.webp  185 px wide (the header rows)
+ *   public/images/backdrops/<name>.jpg  ->  public/images/backdrops/<name>.webp      1280 px wide (detail page)
  *
  *   yarn thumbs
  *
- * The header shows the posters at 132 px and blurred, so the 500 px originals (~100 KB each) would only make it
- * load slower. Safe to run again: existing copies are skipped. Needs ffmpeg on the PATH.
+ * Then the JPG is deleted and src/data/shows.json is pointed at the .webp file. Safe to run again: copies that
+ * already exist are skipped. Run it after `yarn images` (which downloads JPGs). Needs ffmpeg (with libwebp) on the PATH.
  */
 import { execFile } from 'node:child_process'
 import fs from 'node:fs/promises'
@@ -16,22 +20,59 @@ import { promisify } from 'node:util'
 
 const run = promisify(execFile)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SOURCE = path.join(ROOT, 'public', 'images', 'posters')
-const TARGET = path.join(ROOT, 'public', 'images', 'posters-small')
-const WIDTH = 185
+const IMAGES = path.join(ROOT, 'public', 'images')
+const DATA_FILE = path.join(ROOT, 'src', 'data', 'shows.json')
 const CONCURRENCY = 8
 
-await fs.mkdir(TARGET, { recursive: true })
-const existing = new Set(await fs.readdir(TARGET))
-const files = (await fs.readdir(SOURCE)).filter(file => /\.jpe?g$/i.test(file) && !existing.has(file))
+/** Where each kind of source image goes: folder, width (never enlarged) and WebP quality. */
+const OUTPUTS = {
+  posters: [
+    { folder: 'posters', width: 500, quality: 78 },
+    { folder: 'posters-342', width: 342, quality: 78 },
+    { folder: 'posters-small', width: 185, quality: 70 }
+  ],
+  backdrops: [{ folder: 'backdrops', width: 1280, quality: 75 }]
+}
+
+const exists = file =>
+  fs.access(file).then(
+    () => true,
+    () => false
+  )
+
+const toWebp = (source, target, width, quality) =>
+  run('ffmpeg', ['-loglevel', 'error', '-y', '-i', source, '-vf', `scale='min(${width},iw)':-2:flags=lanczos`, '-c:v', 'libwebp', '-quality', String(quality), '-compression_level', '6', target])
+
+const jobs = []
+for (const [kind, outputs] of Object.entries(OUTPUTS)) {
+  for (const { folder } of outputs) await fs.mkdir(path.join(IMAGES, folder), { recursive: true })
+  for (const file of await fs.readdir(path.join(IMAGES, kind))) {
+    if (/\.(jpe?g|png)$/i.test(file)) jobs.push({ kind, file })
+  }
+}
 
 let made = 0
 const worker = async () => {
-  while (files.length) {
-    const file = files.shift()
-    await run('ffmpeg', ['-loglevel', 'error', '-y', '-i', path.join(SOURCE, file), '-vf', `scale=${WIDTH}:-2`, '-q:v', '6', path.join(TARGET, file)])
-    made++
+  while (jobs.length) {
+    const { kind, file } = jobs.shift()
+    const source = path.join(IMAGES, kind, file)
+    const name = file.replace(/\.\w+$/, '.webp')
+    for (const { folder, width, quality } of OUTPUTS[kind]) {
+      const target = path.join(IMAGES, folder, name)
+      if (await exists(target)) continue
+      await toWebp(source, target, width, quality)
+      made++
+    }
+    await fs.rm(source)
+    // The old small JPG copy of a poster (made by earlier versions of this script) is no longer used.
+    if (kind === 'posters') await fs.rm(path.join(IMAGES, 'posters-small', file), { force: true })
   }
 }
+const total = jobs.length
 await Promise.all(Array.from({ length: CONCURRENCY }, worker))
-console.log(`Done: ${made} small posters made, ${existing.size} already present.`)
+
+// The data points at the WebP files from now on.
+const data = await fs.readFile(DATA_FILE, 'utf-8')
+await fs.writeFile(DATA_FILE, data.replace(/"(images\/(?:posters|backdrops)\/[^"]+)\.(?:jpe?g|png)"/gi, '"$1.webp"'))
+
+console.log(`Done: ${total} images converted into ${made} WebP files.`)

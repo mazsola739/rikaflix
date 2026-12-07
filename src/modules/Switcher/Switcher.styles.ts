@@ -10,18 +10,32 @@ export const SwitchOptions = styled.div`
   gap: 15px;
 `
 
-export const SwitchLabel = styled.label`
-  position: relative;
-
-  cursor: pointer;
-`
-
 export const SwitchRadio = styled.input`
   position: absolute;
   top: 0;
   left: 0;
 
-  visibility: hidden;
+  /* Hidden, but still reachable with the keyboard (Tab, then the arrow keys). */
+  opacity: 0;
+
+  margin: 0;
+  width: 1px;
+  height: 1px;
+
+  pointer-events: none;
+`
+
+export const SwitchLabel = styled.label`
+  position: relative;
+
+  border-radius: 2px;
+
+  cursor: pointer;
+
+  &:has(${SwitchRadio}:focus-visible) {
+    outline: 2px solid ${watermelon};
+    outline-offset: 3px;
+  }
 `
 
 const getPositionStyle = ({ leftPosition, rightPosition, direction }: HorizontalPositionProps) => css`
