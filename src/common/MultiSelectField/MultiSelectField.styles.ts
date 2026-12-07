@@ -4,9 +4,9 @@ export const StyledSelect = styled.select`
   display: none;
 
   width: 100%;
-  height: 54px;
-  padding: 15px;
+  height: 46px;
+  padding: 12px 14px;
 
-  font-size: 20px;
+  font-size: 16px;
   font-family: Montserrat;
 `

@@ -14,7 +14,7 @@ export const SearchBarContainer = styled.form`
     gap: 10px;
 
     & button {
-      width: 110px;
+      width: 96px;
     }
   }
 `

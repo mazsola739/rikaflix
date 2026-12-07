@@ -1,6 +1,6 @@
 import { css } from '@emotion/react'
 import styled from '@emotion/styled'
-import { charcoalGrey, darkJungleGreen, davyGrey, watermelon, white } from 'styles/variables'
+import { charcoalGrey, darkJungleGreen, davyGrey, phoneQuery, watermelon, white } from 'styles/variables'
 import { ButtonProps } from './Button.types'
 
 const buttonColors = {
@@ -55,27 +55,31 @@ const buttonColors = {
 }
 
 const buttonFont = {
-  bold: { fontSize: '20px', fontWeight: '600' },
-  light: { fontSize: '20px', fontWeight: '500' },
-  tiny: { fontSize: '14px', fontWeight: '400' }
+  bold: { fontSize: '15px', phoneFontSize: '14px', fontWeight: '600' },
+  light: { fontSize: '15px', phoneFontSize: '14px', fontWeight: '500' },
+  tiny: { fontSize: '13px', phoneFontSize: '12px', fontWeight: '400' }
 }
 
 const buttonSize = {
   large: {
-    width: '230px',
-    height: '55px'
+    width: '180px',
+    height: '46px',
+    phoneHeight: '42px'
   },
   medium: {
     width: '200px',
-    height: '45px'
+    height: '40px',
+    phoneHeight: '38px'
   },
   normal: {
-    width: '200px',
-    height: '55px'
+    width: '160px',
+    height: '44px',
+    phoneHeight: '40px'
   },
   small: {
-    width: '36px',
-    height: '36px'
+    width: '32px',
+    height: '32px',
+    phoneHeight: '32px'
   }
 }
 
@@ -94,13 +98,36 @@ export const StyledButton = styled.button<ButtonProps>(
     font-weight: ${buttonFont[font].fontWeight};
     font-style: normal;
     text-transform: uppercase;
+    letter-spacing: 0.6px;
     color: ${buttonColors[color].color};
+
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      filter 0.2s;
 
     &:hover {
       cursor: ${buttonColors[color].cursor};
       background-color: ${buttonColors[color].hoverBackground};
 
       color: ${buttonColors[color].hoverColor};
+      ${color === 'full' || color === 'active' ? 'filter: brightness(1.08);' : ''}
+    }
+
+    &:focus-visible {
+      outline: 2px solid ${white};
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+
+    ${phoneQuery} {
+      height: ${buttonSize[size].phoneHeight};
+
+      font-size: ${buttonFont[font].phoneFontSize};
     }
   `
 )

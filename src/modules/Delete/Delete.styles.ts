@@ -8,7 +8,7 @@ export const DeleteContainer = styled.div`
   width: 685px;
   max-width: 100%;
 
-  font-size: 20px;
+  font-size: 16px;
 `
 
 export const DeleteTextContainer = styled.div`
@@ -20,7 +20,7 @@ export const DeleteQuestion = styled.p`
 `
 
 export const DeleteTitle = styled.p`
-  font-size: 24px;
+  font-size: 18px;
 `
 
 export const DeleteButtons = styled.div`

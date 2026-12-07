@@ -9,9 +9,10 @@ export const FilterContainer = styled.div`
   height: 60px;
   padding: 0 60px;
 
+  font-size: 14px;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.8px;
 
   ${tabletQuery} {
     padding: 0 24px;
@@ -24,6 +25,9 @@ export const FilterContainer = styled.div`
 
     height: auto;
     padding: 0 16px 9px;
+
+    font-size: 12px;
+    letter-spacing: 0.6px;
   }
 `
 
@@ -57,10 +61,12 @@ export const FilterOptions = styled.div`
 export const FilterItem = styled.p`
   opacity: 0.8;
 
+  transition: opacity 0.2s;
+
   margin: 0;
 
   &:hover {
-    opacity: 1.1;
+    opacity: 1;
   }
 `
 

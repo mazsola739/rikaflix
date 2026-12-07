@@ -81,7 +81,7 @@ export const InfoImage = styled.div`
 export const InfoMovieContainer = styled.section`
   display: grid;
   grid-template-columns: 1fr;
-  grid-template-rows: 50px 25px 20px 60px 285px;
+  grid-template-rows: 42px 22px 20px 60px 285px;
   gap: 5px 0;
   grid-auto-flow: row;
   grid-template-areas:
@@ -113,13 +113,13 @@ export const InfoTitle = styled.h2`
   margin: 0;
   width: 100%;
 
-  font-size: 40px;
+  font-size: 30px;
   font-weight: 300;
   font-style: normal;
   text-overflow: ellipsis;
 
   ${phoneQuery} {
-    font-size: 28px;
+    font-size: 22px;
   }
 `
 
@@ -152,7 +152,7 @@ export const InfoTagline = styled.h5`
   margin: 0;
   width: 100%;
 
-  font-size: 18px;
+  font-size: 15px;
   font-weight: 300;
   font-style: normal;
   text-overflow: ellipsis;
@@ -175,7 +175,7 @@ export const InfoGenre = styled.p`
   opacity: 0.5;
 
   margin: 0;
-  font-size: 14px;
+  font-size: 13px;
 `
 
 export const InfoContent = styled.div`
@@ -198,7 +198,7 @@ export const InfoRating = styled.div`
   align-items: center;
   justify-content: center;
 
-  font-size: 20px;
+  font-size: 16px;
 `
 
 export const InfoReleaseDate = styled.time`
@@ -209,12 +209,12 @@ export const InfoReleaseDate = styled.time`
 
   margin: 0;
 
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 300;
   color: ${watermelon};
 
   ${phoneQuery} {
-    font-size: 18px;
+    font-size: 15px;
   }
 `
 
@@ -226,12 +226,12 @@ export const InfoRuntime = styled.time`
 
   margin: 0;
 
-  font-size: 24px;
+  font-size: 18px;
   font-weight: 300;
   color: ${watermelon};
 
   ${phoneQuery} {
-    font-size: 18px;
+    font-size: 15px;
   }
 `
 
@@ -245,8 +245,8 @@ export const InfoOverview = styled.article`
   max-height: 285px;
   padding-right: 5px;
 
-  font-size: 20px;
-  line-height: 1.4;
+  font-size: 16px;
+  line-height: 1.55;
   font-weight: 300;
   text-align: justify;
 
@@ -266,6 +266,6 @@ export const InfoOverview = styled.article`
 
     max-height: none;
 
-    font-size: 17px;
+    font-size: 15px;
   }
 `

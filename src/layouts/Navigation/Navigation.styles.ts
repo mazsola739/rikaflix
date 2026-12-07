@@ -1,4 +1,5 @@
 import { PLUS_ICON, LENS_ICON, RANDOM_ICON, MOVIES_ICON, SERIES_ICON } from 'assets'
+import { css } from '@emotion/react'
 import styled from '@emotion/styled'
 import { phoneQuery, tabletQuery, watermelon } from 'styles/variables'
 
@@ -18,7 +19,7 @@ export const NavigationContainer = styled.nav`
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
 
     width: 100%;
   }
@@ -60,37 +61,18 @@ export const NavLabel = styled.span`
   }
 `
 
-export const StyledMovie = styled(MOVIES_ICON)`
+/** All five navigation icons: the same size, colour and line weight, centred on the text. */
+const navIcon = css`
+  flex-shrink: 0;
+
   width: 20px;
   height: 20px;
 
   color: ${watermelon};
 `
 
-export const StyledSeries = styled(SERIES_ICON)`
-  width: 20px;
-  height: 20px;
-
-  color: ${watermelon};
-`
-
-export const StyledRandom = styled(RANDOM_ICON)`
-  width: 22px;
-  height: 22px;
-
-  color: ${watermelon};
-`
-
-export const StyledLens = styled(LENS_ICON)`
-  width: 20px;
-  height: 20px;
-
-  color: ${watermelon};
-`
-
-export const StyledPlus = styled(PLUS_ICON)`
-  width: 15px;
-  height: 15px;
-
-  color: ${watermelon};
-`
+export const StyledMovie = styled(MOVIES_ICON)(navIcon)
+export const StyledSeries = styled(SERIES_ICON)(navIcon)
+export const StyledRandom = styled(RANDOM_ICON)(navIcon)
+export const StyledLens = styled(LENS_ICON)(navIcon)
+export const StyledPlus = styled(PLUS_ICON)(navIcon)

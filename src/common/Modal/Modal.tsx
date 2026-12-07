@@ -15,8 +15,8 @@ export const Modal = ({ title, children, hide, isShown }: ModalProps) => {
           <ModalTitleHolder>
             <ModalTitle>{title}</ModalTitle>
           </ModalTitleHolder>
-          <ModalIcon>
-            <StyledClose onClick={hide} />
+          <ModalIcon type="button" onClick={hide} aria-label="Close" title="Close">
+            <StyledClose />
           </ModalIcon>
         </ModalInfoBar>
         <ContextWrapper>{children}</ContextWrapper>

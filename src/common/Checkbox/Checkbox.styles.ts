@@ -75,5 +75,5 @@ export const StyledLabelName = styled.p`
   margin: 0;
   margin-left: 30px;
 
-  font-size: 20px;
+  font-size: 15px;
 `

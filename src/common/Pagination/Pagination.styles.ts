@@ -48,7 +48,7 @@ export const StyledLeft = styled(LEFT_ICON)`
 export const PaginationSeparator = styled.div`
   width: 50px;
 
-  font-size: 20px;
+  font-size: 15px;
 
   ${phoneQuery} {
     width: 20px;

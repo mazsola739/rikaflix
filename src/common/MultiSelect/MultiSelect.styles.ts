@@ -30,12 +30,12 @@ export const SelectHeader = styled.button<SelectHeaderProps>`
   border: none;
   border-radius: 5px;
   width: 100%;
-  height: 54px;
-  padding: 15px;
+  height: 46px;
+  padding: 12px 14px;
 
   background-color: ${charcoalGrey};
 
-  font-size: 20px;
+  font-size: 16px;
   text-align: left;
   font-weight: 300;
   font-family: Montserrat;
@@ -47,8 +47,8 @@ export const SelectHeader = styled.button<SelectHeaderProps>`
   &:after {
     position: absolute;
     content: '';
-    top: 22px;
-    right: 8px;
+    top: 19px;
+    right: 12px;
     width: 0;
     height: 0;
     border-style: solid;

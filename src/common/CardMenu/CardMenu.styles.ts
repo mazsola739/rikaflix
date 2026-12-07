@@ -31,7 +31,7 @@ export const CardMenuContainer = styled.div`
   border-radius: 4px;
   border-top-right-radius: 0;
   width: 190px;
-  height: 110px;
+  height: 104px;
 
   background-color: ${darkJungleGreen};
 `
@@ -44,7 +44,7 @@ export const CardMenuIconHolder = styled.div`
 `
 
 export const StyledClose = styled(X_MARK_ICON)`
-  font-size: 24px;
+  font-size: 20px;
   color: ${white};
 `
 
@@ -64,8 +64,10 @@ export const CardMenuOptionItem = styled.li`
   height: 36px;
   padding-left: 20px;
 
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 500;
+
+  cursor: pointer;
 
   &:hover {
     opacity: 1;

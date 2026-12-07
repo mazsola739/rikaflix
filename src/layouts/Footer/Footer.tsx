@@ -3,11 +3,13 @@ import { useShowContext } from 'helper'
 import { useDispatch } from 'react-redux'
 import { mediaApi } from 'store'
 import { hasBrowserChanges, resetBrowserData } from 'store/service/browserBaseQuery'
-import { FooterElement, FooterText, FooterLinks, FooterLink, StyledGithub, ResetButton } from './Footer.styles'
+import { ContactDialog } from './ContactDialog'
+import { FooterElement, FooterLine, FooterLinks, FooterLink, ResetButton } from './Footer.styles'
 
-const PORTFOLIO_URL = 'https://mazsola739.github.io/mazsola739'
-const GITHUB_URL = 'https://github.com/mazsola739'
+const PORTFOLIO_URL = 'https://mazsola739.github.io/mazsola739/'
+const REPO_URL = 'https://github.com/mazsola739/rikaflix'
 
+/** Like the footers of my other project pages: years and stack, a joke line, then the links. */
 export const Footer = () => {
   const dispatch = useDispatch()
   // Subscribing to the list makes the footer re-render after every add/edit/delete,
@@ -23,20 +25,26 @@ export const Footer = () => {
   return (
     <FooterElement>
       <Logo />
-      <FooterText>© 2021–2022 by Rika. Yes, I made this. No pixels were harmed in the making of this site. Powered by coffee and late-night coding sessions.</FooterText>
+      <FooterLine>2021–2026 · React, TypeScript, Redux Toolkit, React Router, Formik, Emotion</FooterLine>
+      <FooterLine>Six hundred shows on the shelf, and the longest part of movie night is still choosing one.</FooterLine>
+      {/* A div, not a p: the Contact me window inside it has headings and paragraphs. */}
       <FooterLinks>
-        <FooterText>Made in 2021, renovated in 2026</FooterText>
         <FooterLink href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer">
-          mazsola739
+          Portfolio
         </FooterLink>
-        <FooterLink href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-          <StyledGithub />
+        {' · '}
+        <FooterLink href={REPO_URL} target="_blank" rel="noopener noreferrer">
+          GitHub
         </FooterLink>
+        {' · '}
+        <ContactDialog />
       </FooterLinks>
       {hasBrowserChanges() && (
-        <ResetButton type="button" onClick={resetData}>
-          Reset demo data
-        </ResetButton>
+        <FooterLine>
+          <ResetButton type="button" onClick={resetData}>
+            Reset my changes
+          </ResetButton>
+        </FooterLine>
       )}
     </FooterElement>
   )

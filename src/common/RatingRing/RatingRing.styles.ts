@@ -25,6 +25,6 @@ export const Rating = styled.div`
 
   background-color: ${darkJungleGreen};
 
-  font-size: 20px;
+  font-size: 16px;
   color: ${white + 'CC'};
 `

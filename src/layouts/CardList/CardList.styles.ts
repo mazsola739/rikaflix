@@ -39,7 +39,12 @@ export const NoResult = styled.div`
   margin: auto;
   height: 230px;
 
-  font-size: 40px;
+  font-size: 28px;
   font-weight: 300;
   font-style: normal;
+  text-align: center;
+
+  ${phoneQuery} {
+    font-size: 20px;
+  }
 `

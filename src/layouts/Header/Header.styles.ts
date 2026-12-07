@@ -39,17 +39,22 @@ export const HeaderSearchContainer = styled.div`
 `
 
 export const Heading = styled.h2`
-  margin: 40px 0;
+  margin: 36px 0 28px;
 
   opacity: 0.9;
 
-  font-size: 40px;
+  font-size: 30px;
   font-weight: 300;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  ${tabletQuery} {
+    font-size: 26px;
+  }
 
   ${phoneQuery} {
-    margin: 24px 0;
+    margin: 24px 0 18px;
 
-    font-size: 26px;
+    font-size: 20px;
   }
 `

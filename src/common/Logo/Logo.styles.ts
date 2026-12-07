@@ -3,7 +3,7 @@ import styled from '@emotion/styled'
 import { watermelon } from 'styles/variables'
 
 export const LogoWrapper = styled.div`
-  font-size: 20px;
+  font-size: 18px;
   font-style: normal;
   text-transform: lowercase;
   color: ${watermelon};

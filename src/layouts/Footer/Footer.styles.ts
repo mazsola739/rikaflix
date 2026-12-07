@@ -1,70 +1,79 @@
-import { GITHUB_ICON } from 'assets'
 import styled from '@emotion/styled'
-import { charcoalGrey } from 'styles/variables'
+import { charcoalGrey, phoneQuery, watermelon, white } from 'styles/variables'
 
+/** Three small centred lines under the logo, quiet fine print in the site's red. */
 export const FooterElement = styled.footer`
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+
+  padding: 18px 16px 20px;
 
   background-color: ${charcoalGrey};
 
-  min-height: 70px;
-  padding: 12px 16px;
-`
-
-export const FooterText = styled.small`
-  opacity: 0.7;
+  font-size: 13px;
+  line-height: 1.45;
   text-align: center;
-`
 
-/** "Made in…, renovated in…" and the links, on one line (they wrap on a narrow phone). */
-export const FooterLinks = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 6px 16px;
-`
+  /* Lines balanced, so no lone word hangs on a line of its own. */
+  & > p,
+  & > div {
+    text-wrap: balance;
+  }
 
-/** Red like the footer text, a bit brighter on hover. */
-export const FooterLink = styled.a`
-  display: inline-flex;
-  align-items: center;
-  opacity: 0.7;
+  & > :first-child {
+    margin-bottom: 4px;
+  }
 
-  color: inherit;
-  font-size: 14px;
-  text-decoration: none;
+  ${phoneQuery} {
+    gap: 6px;
 
-  &:hover,
-  &:focus-visible {
-    opacity: 1;
+    padding: 16px 20px 18px;
 
-    text-decoration: underline;
+    font-size: 12px;
   }
 `
 
-export const StyledGithub = styled(GITHUB_ICON)`
-  width: 20px;
-  height: 20px;
+export const FooterLine = styled.p`
+  margin: 0;
+
+  color: ${watermelon + 'CC'};
+`
+
+/** Portfolio · GitHub · Contact me */
+export const FooterLinks = styled.div`
+  color: ${watermelon + 'CC'};
+`
+
+export const FooterLink = styled.a`
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover,
+  &:focus-visible {
+    color: ${white};
+  }
 `
 
 export const ResetButton = styled.button`
   border: 1px solid currentColor;
   border-radius: 4px;
+  margin-top: 4px;
   padding: 2px 10px;
 
   background: transparent;
+
   color: inherit;
   font: inherit;
-  font-size: 12px;
+  font-size: 11px;
   cursor: pointer;
-  opacity: 0.8;
 
-  &:hover {
-    opacity: 1;
+  &:hover,
+  &:focus-visible {
+    color: ${white};
   }
 `

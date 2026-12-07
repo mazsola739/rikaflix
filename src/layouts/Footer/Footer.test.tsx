@@ -17,13 +17,14 @@ describe('Footer ', () => {
     expect(footerElement).toBeInTheDocument()
   })
 
-  it('shows when the site was made and when it was renovated', async () => {
-    expect(await screen.findByText(/^© 2021–2022 by Rika\. Yes, I made this\. No pixels were harmed/)).toBeInTheDocument()
-    expect(screen.getByText('Made in 2021, renovated in 2026')).toBeInTheDocument()
+  it('shows the years and the stack, then the joke line', async () => {
+    expect(await screen.findByText('2021–2026 · React, TypeScript, Redux Toolkit, React Router, Formik, Emotion')).toBeInTheDocument()
+    expect(screen.getByText(/the longest part of movie night is still choosing one/)).toBeInTheDocument()
   })
 
-  it('links to the portfolio and to GitHub', async () => {
-    expect(await screen.findByRole('link', { name: 'mazsola739' })).toHaveAttribute('href', 'https://mazsola739.github.io/mazsola739')
-    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/mazsola739')
+  it('links to the portfolio and to the repository, and offers a contact form', async () => {
+    expect(await screen.findByRole('link', { name: 'Portfolio' })).toHaveAttribute('href', 'https://mazsola739.github.io/mazsola739/')
+    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/mazsola739/rikaflix')
+    expect(screen.getByRole('button', { name: 'Contact me' })).toBeInTheDocument()
   })
 })

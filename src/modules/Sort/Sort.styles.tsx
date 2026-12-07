@@ -45,7 +45,7 @@ export const SortingOptions = styled.div`
   align-items: center;
   opacity: 0.9;
 
-  width: 180px;
+  width: 160px;
   padding: 0px 10px;
 
   cursor: pointer;
@@ -80,7 +80,7 @@ export const SortList = styled.div`
   border: 0;
   border-bottom-right-radius: 4px;
   border-bottom-left-radius: 4px;
-  min-width: 180px;
+  min-width: 160px;
   padding: 8px 0 4px 0;
 
   background-color: ${darkJungleGreen};
@@ -127,5 +127,5 @@ const iconMap = (className?: string) => ({
 })
 
 export const StyledSortOrderIcon = styled(({ type, sortOrder, className }: SortOrderIconProps) => iconMap(className)[type][sortOrder])`
-  font-size: 20px;
+  font-size: 16px;
 `

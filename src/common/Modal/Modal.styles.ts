@@ -1,8 +1,21 @@
 import { X_MARK_ICON } from 'assets'
 import styled from '@emotion/styled'
+import { keyframes } from '@emotion/react'
 import { charcoalGrey, darkJungleGreen, phoneQuery, tabletQuery, watermelon, white } from 'styles/variables'
 
+const fadeIn = keyframes`
+  from { opacity: 0; }
+  to { opacity: 1; }
+`
+
+const riseIn = keyframes`
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+`
+
 export const ModalBackground = styled.div`
+  animation: ${fadeIn} 0.2s ease-out;
+
   position: fixed;
   z-index: 99;
   top: 0;
@@ -25,7 +38,7 @@ export const ModalContainer = styled.div`
   display: inline-block;
   opacity: 1;
 
-  overflow-y: scroll;
+  overflow-y: auto;
 
   box-shadow:
     0 0 2px #0000001a,
@@ -41,6 +54,12 @@ export const ModalContainer = styled.div`
   max-height: min(700px, calc(100dvh - 32px));
 
   background-color: ${darkJungleGreen};
+
+  animation: ${riseIn} 0.25s ease-out;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 
   &::-webkit-scrollbar {
     width: 10px;
@@ -78,30 +97,49 @@ export const ModalTitleHolder = styled.div`
 
 export const ModalTitle = styled.h2`
   margin: 0;
-  padding: 30px 0 0 0;
+  padding: 24px 0 0 0;
 
-  font-size: 40px;
+  font-size: 28px;
   font-weight: 300;
   text-transform: uppercase;
+  letter-spacing: 0.5px;
 
   ${phoneQuery} {
-    padding-top: 16px;
+    padding-top: 12px;
 
-    font-size: 26px;
+    font-size: 20px;
   }
 `
 
-export const ModalIcon = styled.div`
-  margin: 0;
+/** The close cross: a real button, so it works with the keyboard too. */
+export const ModalIcon = styled.button`
+  align-self: flex-start;
 
-  &:hover {
-    cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  margin: 0;
+  padding: 2px;
+
+  background: transparent;
+
+  line-height: 0;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid ${watermelon};
   }
 `
 
 export const StyledClose = styled(X_MARK_ICON)`
-  font-size: 24px;
+  font-size: 22px;
   color: ${white};
+
+  opacity: 0.8;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 1;
+  }
 `
 
 export const ContextWrapper = styled.div`
