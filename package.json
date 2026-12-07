@@ -14,7 +14,8 @@
     "format": "prettier --write src",
     "test": "vitest run",
     "test:watch": "vitest",
-    "images": "node scripts/download-images.mjs"
+    "images": "node scripts/download-images.mjs",
+    "thumbs": "node scripts/poster-thumbs.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

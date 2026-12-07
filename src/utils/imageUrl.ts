@@ -12,3 +12,12 @@ export const imageUrl = (path: string) => {
   if (/^(https?:|data:|blob:)/.test(path)) return path
   return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
 }
+
+/**
+ * A small copy of a poster for places where it is shown tiny or blurred (the header rows):
+ * local posters have a 185 px copy in `images/posters-small/` (`yarn thumbs`), TMDB URLs are asked for at w185.
+ */
+export const smallPosterUrl = (path: string) => {
+  const small = path.replace(/^\/?images\/posters\//, 'images/posters-small/').replace(/(image\.tmdb\.org\/t\/p\/)[^/]+\//, '$1w185/')
+  return imageUrl(small)
+}

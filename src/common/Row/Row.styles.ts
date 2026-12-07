@@ -10,7 +10,7 @@ const backgrounds: Record<LogoTileVariant, string> = {
   black: '#000000'
 }
 
-/** Same size as a poster (132 × 200), with the R in the middle. */
+/** Same size as a poster (132 wide, as tall as the row), with the R in the middle. */
 export const LogoTile = styled.div<LogoTileStyleProps>`
   display: flex;
   justify-content: center;
@@ -18,7 +18,18 @@ export const LogoTile = styled.div<LogoTileStyleProps>`
   flex-shrink: 0;
 
   width: 132px;
-  height: 200px;
+  height: 100%;
 
   background: ${({ variant }) => backgrounds[variant]};
+`
+
+/** A poster, 132 wide and as tall as the row (a few px taller than 200, for the blur): its sides are trimmed a little instead of stretching it. */
+export const RowPoster = styled.img`
+  display: block;
+  flex-shrink: 0;
+
+  width: 132px;
+  height: 100%;
+
+  object-fit: cover;
 `

@@ -18,8 +18,8 @@ export const HeaderContainer = styled.div`
   width: 100%;
   height: 400px;
 
+  /* The rows behind are blurred and darkened in common/Background (once, not on every frame like a backdrop-filter would). */
   background: linear-gradient(90deg, ${darkJungleGreen} 0%, ${darkJungleGreen} 1%, transparent 50%, ${darkJungleGreen} 99%, ${darkJungleGreen} 100%);
-  backdrop-filter: blur(3px) brightness(0.8);
 `
 
 export const StyledPlus = styled(PLUS_ICON)`

@@ -4,3 +4,8 @@ export type LogoTileVariant = 'red' | 'redStripes' | 'colorStripes' | 'white' | 
 export interface LogoTileStyleProps {
   variant: LogoTileVariant
 }
+
+export interface RowProps {
+  /** One group of poster paths per logo tile. */
+  posters: string[][]
+}

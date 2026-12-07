@@ -68,6 +68,7 @@ The app opens on <http://localhost:2222>.
 | `yarn test`       | Unit and component tests (Vitest + Testing Library)                                |
 | `yarn test:watch` | Tests in watch mode                                                                |
 | `yarn images`     | Downloads remote poster/backdrop URLs into the repo (see [Images](#images))        |
+| `yarn thumbs`     | Makes the small poster copies for the header rows (needs ffmpeg, see [Images](#images)) |
 
 ## Publishing on GitHub Pages
 
@@ -174,6 +175,8 @@ so they work both locally and under `/rikaflix/` on GitHub Pages.
 
 If you add a show to `src/data/shows.json` with a poster URL from the internet, run `yarn images`: it downloads every
 remote image in the data (TMDB images at 500 px / 1280 px width) and rewrites the data to the local copies.
+Then run `yarn thumbs`: the scrolling header rows use 185 px copies from `public/images/posters-small/`
+(~6 KB instead of ~100 KB each, they are blurred anyway).
 
 Other assets:
 
