@@ -5,10 +5,6 @@ export { BiChevronsLeft as SHIFT_LEFT_ICON } from '@react-icons/all-files/bi/BiC
 export { BiChevronsRight as SHIFT_RIGHT_ICON } from '@react-icons/all-files/bi/BiChevronsRight'
 export { BiDotsVerticalRounded as ELLIPSIS_ICON } from '@react-icons/all-files/bi/BiDotsVerticalRounded'
 export { FaGithub as GITHUB_ICON } from '@react-icons/all-files/fa/FaGithub'
-export { FaSortAlphaDown as ALPHA_ASC_ICON } from '@react-icons/all-files/fa/FaSortAlphaDown'
-export { FaSortAlphaDownAlt as ALPHA_DESC_ICON } from '@react-icons/all-files/fa/FaSortAlphaDownAlt'
-export { FaSortNumericDown as NUM_ASC_ICON } from '@react-icons/all-files/fa/FaSortNumericDown'
-export { FaSortNumericDownAlt as NUM_DESC_ICON } from '@react-icons/all-files/fa/FaSortNumericDownAlt'
 export { IoMdClose as X_MARK_ICON } from '@react-icons/all-files/io/IoMdClose'
 // The navigation icons: one family (Ionicons 5, outline), drawn with the same stroke.
 export { IoAddOutline as PLUS_ICON } from '@react-icons/all-files/io5/IoAddOutline'

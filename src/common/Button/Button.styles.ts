@@ -29,7 +29,7 @@ const buttonColors = {
     background: `${buttonDark}`,
     color: `${watermelon}`,
     hoverBackground: `${charcoalGrey}`,
-    hoverColor: `${white}`,
+    hoverColor: `${watermelon}`,
     cursor: 'pointer'
   },
   disabled: {
@@ -117,6 +117,7 @@ export const StyledButton = styled.button<ButtonProps>(
 
       color: ${buttonColors[color].hoverColor};
       ${color === 'full' || color === 'active' ? 'filter: brightness(1.08);' : ''}
+      ${color === 'blurred' ? 'filter: brightness(1.2);' : ''}
     }
 
     &:focus-visible {

@@ -60,10 +60,13 @@ export const FooterLink = styled.a`
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 
-  transition: text-decoration-color 0.2s;
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
 
   &:hover,
   &:focus-visible {
+    color: ${watermelon};
     text-decoration-color: ${watermelon};
   }
 `

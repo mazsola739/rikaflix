@@ -1,4 +1,4 @@
-import { DOWN_ICON, UP_ICON, NUM_ASC_ICON, NUM_DESC_ICON, ALPHA_ASC_ICON, ALPHA_DESC_ICON } from 'assets'
+import { DOWN_ICON, UP_ICON } from 'assets'
 import styled from '@emotion/styled'
 import { keyframes } from '@emotion/react'
 import { SortOrderIconProps } from './Sort.types'
@@ -101,10 +101,12 @@ export const SortDirection = styled.button`
 
   /* No taller than the text, so "Sort by" stays on the line of the genres. */
   border-radius: 4px;
-  width: 24px;
+  padding: 0 4px;
   height: 20px;
 
   color: ${watermelon};
+  font-weight: 600;
+  white-space: nowrap;
 
   transition: background-color 0.2s;
 
@@ -161,18 +163,10 @@ export const SortListOption = styled('button', { shouldForwardProp: prop => prop
   }
 `
 
-const iconMap = (className?: string) => ({
-  numeric: {
-    asc: <NUM_ASC_ICON className={className} aria-hidden />,
-    desc: <NUM_DESC_ICON className={className} aria-hidden />
-  },
-  alphabetical: {
-    asc: <ALPHA_ASC_ICON className={className} aria-hidden />,
-    desc: <ALPHA_DESC_ICON className={className} aria-hidden />
-  }
-})
+/** The direction in a few readable characters, as big as the text around it: 9→1, 1→9, A→Z, Z→A. */
+const directionText = {
+  numeric: { asc: '1→9', desc: '9→1' },
+  alphabetical: { asc: 'A→Z', desc: 'Z→A' }
+}
 
-export const StyledSortOrderIcon = styled(({ type, sortOrder, className }: SortOrderIconProps) => iconMap(className)[type][sortOrder])`
-  width: 16px;
-  height: 16px;
-`
+export const StyledSortOrderIcon = ({ type, sortOrder }: SortOrderIconProps) => <span aria-hidden>{directionText[type][sortOrder]}</span>
