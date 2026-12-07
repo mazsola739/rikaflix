@@ -19,6 +19,8 @@ export const Placeholders = {
   DESCRIPTION: 'Movie description',
   HTTP: 'https://',
   MEDIA_CHOOSE: 'Movie or TV show',
+  /** On a phone the type field is half as wide: the long hint would be cut. */
+  MEDIA_CHOOSE_SHORT: 'Movie or TV',
   MINUTES: 'Minutes',
   MEDIA_TITLE: 'Show title',
   SELECT_DATE: 'Select Date',

@@ -14,6 +14,9 @@ const ModalDialog = ({ title, lead, children, hide, size = 'medium', closeOnBack
     // jsdom (the tests) has no showModal: the dialog is then simply open.
     if (typeof dialog.showModal === 'function') dialog.showModal()
     else dialog.setAttribute('open', '')
+    // The window itself takes the focus, not its first button: every window opens the same way,
+    // without a focus ring on the ✕ (Tab still reaches it, and Escape still closes).
+    dialog.focus()
     document.body.style.overflow = 'hidden'
 
     return () => {
@@ -25,6 +28,7 @@ const ModalDialog = ({ title, lead, children, hide, size = 'medium', closeOnBack
     <ModalWindow
       ref={dialogRef}
       size={size}
+      tabIndex={-1}
       aria-labelledby={title ? titleId : undefined}
       // Escape: the window is closed by React, like with the ✕.
       onCancel={event => {

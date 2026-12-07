@@ -70,7 +70,7 @@ export const Card = ({ media }: CardProps) => {
         <CardYearWrapper>{year}</CardYearWrapper>
         <CardGenre title={genreString}>{genreString}</CardGenre>
       </CardDetailsContainer>
-      <Modal isShown={activeModal === 'edit'} title={ModalText.EDIT_MEDIA} hide={closeModal} size="wide" closeOnBackdrop={false}>
+      <Modal isShown={activeModal === 'edit'} title={ModalText.EDIT_MEDIA} lead={ModalText.EDIT_LEAD} hide={closeModal} size="wide" closeOnBackdrop={false}>
         <Edit media={media} closeModal={closeModal} />
       </Modal>
       <Modal isShown={activeModal === 'delete'} hide={closeModal} title={ModalText.DELETE_MEDIA}>

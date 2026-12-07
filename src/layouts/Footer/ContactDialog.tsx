@@ -1,6 +1,6 @@
-import { Button, Modal, ModalActions } from 'common'
-import { FormEvent, useState } from 'react'
-import { ContactField, ContactForm, ContactInput, ContactMessage, ContactNote, ContactOpen, ContactStatus } from './ContactDialog.styles'
+import { Button, FieldInput, FormFieldContainer, FormFieldLabelName, Modal, ModalActions } from 'common'
+import { FormEvent, ReactNode, useState } from 'react'
+import { ContactForm, ContactMessage, ContactNote, ContactOpen, ContactStatus } from './ContactDialog.styles'
 
 // Web3Forms (https://web3forms.com) sends the message to me by e-mail. The key is public: it can
 // only send messages to my own inbox. The same form is on my other project pages.
@@ -15,6 +15,16 @@ const STATUS_TEXT: Record<Status, string> = {
   sent: "Thank you! Your message is on its way, I'll write back soon.",
   failed: "Sorry, the message couldn't be sent. Please try again a bit later."
 }
+
+/** A label above its field: the same pieces as the fields of the show form. */
+const ContactField = ({ label, children }: { label: string; children: ReactNode }) => (
+  <FormFieldContainer>
+    <label>
+      <FormFieldLabelName>{label}</FormFieldLabelName>
+      {children}
+    </label>
+  </FormFieldContainer>
+)
 
 /** The "Contact me" link of the footer and its window with a short message form, in the site's own window. */
 export const ContactDialog = () => {
@@ -60,16 +70,13 @@ export const ContactDialog = () => {
 
       <Modal isShown={isOpen} hide={() => setIsOpen(false)} title="Drop me a line" lead="A question, an idea or just a hello – my inbox isn't picky." size="narrow">
         <ContactForm onSubmit={send}>
-          <ContactField>
-            Name
-            <ContactInput name="name" required maxLength={100} autoComplete="name" />
+          <ContactField label="Name">
+            <FieldInput colorVariant="white" name="name" required maxLength={100} autoComplete="name" />
           </ContactField>
-          <ContactField>
-            E-mail
-            <ContactInput name="email" type="email" required maxLength={200} autoComplete="email" />
+          <ContactField label="E-mail">
+            <FieldInput colorVariant="white" name="email" type="email" required maxLength={200} autoComplete="email" />
           </ContactField>
-          <ContactField>
-            Message
+          <ContactField label="Message">
             <ContactMessage name="message" required maxLength={5000} rows={5} />
           </ContactField>
           {/* People don't see it, spam bots tick it. */}

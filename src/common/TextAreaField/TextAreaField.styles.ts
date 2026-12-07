@@ -19,6 +19,10 @@ export const StyledTextArea = styled.textarea`
   font-style: normal;
   color: ${white};
 
+  &::placeholder {
+    color: ${white + '4D'};
+  }
+
   &:focus-visible {
     outline: 1px solid ${watermelon};
   }

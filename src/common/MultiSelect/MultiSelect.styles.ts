@@ -28,7 +28,7 @@ export const SelectHeader = styled.button<SelectHeaderProps>`
   position: relative;
 
   border: none;
-  border-radius: 5px;
+  border-radius: 4px;
   width: 100%;
   height: 40px;
   padding: 0 32px 0 12px;
@@ -41,7 +41,7 @@ export const SelectHeader = styled.button<SelectHeaderProps>`
 
   font-size: 16px;
   text-align: left;
-  font-weight: 300;
+  font-weight: 400;
   font-family: Montserrat;
   color: ${({ color }) => fieldOpacity[color].color};
 

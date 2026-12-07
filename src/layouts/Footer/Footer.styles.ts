@@ -1,10 +1,13 @@
 import styled from '@emotion/styled'
-import { charcoalGrey, phoneQuery, white } from 'styles/variables'
+import { charcoalGrey, phoneQuery, watermelon, white } from 'styles/variables'
 
-/** The site's red, lightened so the small text reads on the grey bar (5:1; the plain red would only reach 3:1). */
-const footerInk = '#FF9AA2'
+/**
+ * The site's white, a little dimmed for the fine print: 6.5:1 on the grey bar.
+ * The links stay full white (10:1); the red would only reach 3:1 there, so it only colours their underline on hover.
+ */
+const footerInk = white + 'BF'
 
-/** Three small centred lines under the logo, quiet fine print in the site's red. */
+/** Three small centred lines under the logo, quiet fine print. */
 export const FooterElement = styled.footer`
   display: flex;
   flex-direction: column;
@@ -51,14 +54,17 @@ export const FooterLinks = styled.div`
 `
 
 export const FooterLink = styled.a`
-  color: inherit;
+  color: ${white};
   font-weight: 600;
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+
+  transition: text-decoration-color 0.2s;
 
   &:hover,
   &:focus-visible {
-    color: ${white};
+    text-decoration-color: ${watermelon};
   }
 `
 

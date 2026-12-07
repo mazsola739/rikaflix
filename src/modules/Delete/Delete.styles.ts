@@ -1,25 +1,18 @@
 import styled from '@emotion/styled'
+import { ModalMessage } from 'common/Modal/Modal.styles'
 
 export const DeleteContainer = styled.div`
   display: flex;
   flex-direction: column;
-
-  font-size: 15px;
 `
 
-export const DeleteTextContainer = styled.div`
-  align-items: center;
+export const DeleteTextContainer = styled.div``
+
+export const DeleteQuestion = styled(ModalMessage)`
+  margin-bottom: 4px;
 `
 
-export const DeleteQuestion = styled.p`
-  opacity: 0.8;
-
-  margin: 0 0 8px;
-`
-
-export const DeleteTitle = styled.p`
-  margin: 0;
-
-  font-size: 17px;
+/** The show's title, in the weight the congrats window gives it. */
+export const DeleteTitle = styled(ModalMessage)`
   font-weight: 600;
 `

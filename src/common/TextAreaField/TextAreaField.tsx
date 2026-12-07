@@ -7,7 +7,7 @@ export const TextAreaField = ({ labelName, ...props }: FieldHookConfig<string> &
   const [field] = useField(props)
   return (
     <FormField labelName={labelName} name={field.name}>
-      <StyledTextArea {...field} />
+      <StyledTextArea placeholder={props.placeholder} {...field} />
     </FormField>
   )
 }

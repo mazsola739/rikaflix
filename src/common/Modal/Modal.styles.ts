@@ -45,6 +45,12 @@ export const ModalWindow = styled('dialog', { shouldForwardProp: prop => prop !=
 
     overflow-y: auto;
 
+    /* Focused on opening (see Modal.tsx): the window needs no ring of its own. */
+    &:focus,
+    &:focus-visible {
+      outline: none;
+    }
+
     &[open] {
       animation: ${riseIn} 0.25s ease-out;
     }
@@ -151,6 +157,18 @@ export const ContextWrapper = styled.div`
 
   ${phoneQuery} {
     padding: 12px 18px 18px;
+  }
+`
+
+/** The plain text of a window (delete, congrats), the same size everywhere. */
+export const ModalMessage = styled.p`
+  margin: 0;
+
+  font-size: 15px;
+  line-height: 1.45;
+
+  ${phoneQuery} {
+    font-size: 14px;
   }
 `
 

@@ -3,20 +3,13 @@ import { Congrats } from '.'
 
 describe('Congrats ', () => {
   beforeEach(() => {
-    render(
-      <Congrats
-        closeModal={function (): void {
-          throw new Error('Function not implemented.')
-        }}
-      />
-    )
+    render(<Congrats closeModal={() => undefined} title="Test show" />)
   })
 
-  it('renders without crashing', async () => {
-    const congratsRegExp = /congratulations !/i
-    const congratsElement = await screen.findByText(congratsRegExp)
+  it('names the show that was added', async () => {
+    const messageElement = await screen.findByText(/has been added/i)
 
-    expect(congratsElement).toBeInTheDocument()
+    expect(messageElement).toHaveTextContent('Test show has been added')
   })
   it('should have button', async () => {
     const buttonElement = await screen.findByRole('button')

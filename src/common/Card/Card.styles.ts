@@ -12,8 +12,6 @@ export const CardImageContainer = styled.div`
 
   border-radius: 4px;
   aspect-ratio: 325 / 460;
-
-  transition: box-shadow 0.3s;
 `
 
 export const CardImageWrapper = styled.div`
@@ -156,26 +154,6 @@ export const CardContainer = styled.div`
   font-weight: 500;
   font-style: normal;
   color: ${white};
-
-  /* A small lift on hover (mouse only, so a tap on a phone doesn't leave it raised). */
-  transition: transform 0.3s ease;
-
-  @media (hover: hover) {
-    &:hover {
-      transform: translateY(-4px);
-    }
-    &:hover ${CardImageContainer} {
-      box-shadow: 0 10px 24px #000000aa;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    transition: none;
-
-    &:hover {
-      transform: none;
-    }
-  }
 
   ${phoneQuery} {
     grid-template-rows: auto 64px;
