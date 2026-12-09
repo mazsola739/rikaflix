@@ -235,6 +235,10 @@ Rikaflix merges three earlier versions of the same project into one:
 
 - A dedicated 404 page (the images for it are already in `src/assets`).
 
+## Support
+
+If Rikaflix made movie night a little easier, you can [sponsor me](https://mazsola739.github.io/mazsola739/support/) 🦄 (GitHub Sponsors).
+
 ## License
 
 The code is under the [MIT License](LICENSE). The posters, backdrops and movie data belong to their owners.

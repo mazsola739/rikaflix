@@ -22,9 +22,10 @@ describe('Footer ', () => {
     expect(screen.getByText(/the longest part of movie night is still choosing one/)).toBeInTheDocument()
   })
 
-  it('links to the portfolio and to the repository, and offers a contact form', async () => {
+  it('links to the portfolio, the repository and the support page, and offers a contact form', async () => {
     expect(await screen.findByRole('link', { name: 'Portfolio' })).toHaveAttribute('href', 'https://mazsola739.github.io/mazsola739/')
     expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/mazsola739/rikaflix')
+    expect(screen.getByRole('link', { name: 'Sponsor me' })).toHaveAttribute('href', 'https://mazsola739.github.io/mazsola739/support/')
     expect(screen.getByRole('button', { name: 'Contact me' })).toBeInTheDocument()
   })
 })

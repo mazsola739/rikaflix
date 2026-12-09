@@ -8,6 +8,7 @@ import { FooterElement, FooterLine, FooterLinks, FooterLink, ResetButton } from 
 
 const PORTFOLIO_URL = 'https://mazsola739.github.io/mazsola739/'
 const REPO_URL = 'https://github.com/mazsola739/rikaflix'
+const SUPPORT_URL = 'https://mazsola739.github.io/mazsola739/support/'
 
 /** Like the footers of my other project pages: years and stack, a joke line, then the links. */
 export const Footer = () => {
@@ -35,6 +36,10 @@ export const Footer = () => {
         {' · '}
         <FooterLink href={REPO_URL} target="_blank" rel="noopener noreferrer">
           GitHub
+        </FooterLink>
+        {' · '}
+        <FooterLink href={SUPPORT_URL} target="_blank" rel="noopener noreferrer">
+          Sponsor me
         </FooterLink>
         {' · '}
         <ContactDialog />
